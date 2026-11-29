@@ -1,4 +1,4 @@
-# HANDOFF: for the second AI model
+# Architecture notes and handoff
 
 ## 0. Read this first
 - **Audit status (Python 3.14, host without EDA tools):** `pip install -e .` succeeds; `pytest -q` gives
