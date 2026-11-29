@@ -1,0 +1,22 @@
+schema_version: "1"
+name: divider
+domain: pcb
+description: 10k/10k resistor divider module with a midpoint tap.
+board:
+  layers: 2
+  thickness_mm: 1.6
+  max_size_mm: [30, 20]
+  min_trace_mm: 0.2
+  min_clearance_mm: 0.2
+  min_drill_mm: 0.3
+components:
+  - {instance: r1, part: Resistor, reference: R1, value: 10kohm, tolerance: 1%, pins: [p1, p2]}
+  - {instance: r2, part: Resistor, reference: R2, value: 10kohm, tolerance: 1%, pins: [p1, p2]}
+nets:
+  - {name: vin, members: [{component: r1, pin: p1}], kind: power, voltage: 5.0}
+  - {name: vmid, members: [{component: r1, pin: p2}, {component: r2, pin: p1}]}
+  - {name: gnd, members: [{component: r2, pin: p2}], kind: ground}
+optimization:
+  objectives:
+    - {metric: board_area_mm2, direction: minimize}
+  max_iterations: 2

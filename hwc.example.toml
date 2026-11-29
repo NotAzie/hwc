@@ -1,0 +1,27 @@
+runs_dir = "runs"              # top-level: where run directories are written
+
+[llm]
+provider = "ollama"            # ollama | openai | scripted
+model = "qwen2.5-coder:14b"
+temperature = 0.2
+num_ctx = 16384
+
+# Optional: a different (stronger) model for the isolated oracle / golden-model calls.
+# [oracle_llm]
+# provider = "openai"
+# model = "gpt-4.1"
+# base_url = "https://api.openai.com/v1"
+# api_key_env = "OPENAI_API_KEY"
+
+[budget]
+max_iterations = 12
+token_cap = 400000
+wall_clock_s = 1800
+plateau_patience = 4
+
+[loop]
+patch_mode = true
+format_retries = 2
+oracle_max_repairs = 3
+history_window = 3
+physical = false               # run optional OpenLane stage after export

@@ -1,0 +1,38 @@
+schema_version: "1"
+name: alu8
+domain: rtl
+description: 8-bit combinational ALU with zero and carry/borrow flags.
+interface:
+  ports:
+    - {name: a, direction: input, width: 8}
+    - {name: b, direction: input, width: 8}
+    - {name: op, direction: input, width: 3, description: operation select}
+    - {name: y, direction: output, width: 8, description: result}
+    - {name: zero, direction: output, width: 1, description: 1 when y == 0}
+    - {name: carry, direction: output, width: 1, description: "carry out for ADD, borrow for SUB, else 0"}
+behavior:
+  kind: combinational
+  summary: Eight-operation ALU selected by op.
+  rules:
+    - "op=0 ADD: y = (a + b) mod 256; carry = carry out of bit 7."
+    - "op=1 SUB: y = (a - b) mod 256; carry = 1 when a < b (borrow)."
+    - "op=2 AND, op=3 OR, op=4 XOR: bitwise on a and b; carry = 0."
+    - "op=5 SLL: y = (a << b[2:0]) truncated to 8 bits; carry = 0."
+    - "op=6 SRL: y = a >> b[2:0] (logical); carry = 0."
+    - "op=7 SLTU: y = 1 if a < b (unsigned) else 0; carry = 0."
+    - "zero is 1 exactly when y is 0, for every operation."
+constraints:
+  max_cells: 600
+verification:
+  directed:
+    - {name: add_wrap, steps: [{inputs: {a: 255, b: 1, op: 0}, expect: {y: 0, zero: 1, carry: 1}}]}
+    - {name: sub_ok, steps: [{inputs: {a: 5, b: 3, op: 1}, expect: {y: 2, zero: 0, carry: 0}}]}
+    - {name: sub_borrow, steps: [{inputs: {a: 3, b: 5, op: 1}, expect: {y: 254, zero: 0, carry: 1}}]}
+    - {name: and_mask, steps: [{inputs: {a: 240, b: 60, op: 2}, expect: {y: 48, zero: 0, carry: 0}}]}
+    - {name: sll, steps: [{inputs: {a: 1, b: 3, op: 5}, expect: {y: 8, zero: 0, carry: 0}}]}
+    - {name: sltu, steps: [{inputs: {a: 3, b: 5, op: 7}, expect: {y: 1, zero: 0, carry: 0}}]}
+  random: {vectors: 2000}
+optimization:
+  objectives:
+    - {metric: cells, direction: minimize}
+  max_iterations: 5

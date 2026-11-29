@@ -1,0 +1,38 @@
+schema_version: "1"
+name: counter4
+domain: rtl
+description: 4-bit up counter with enable and synchronous active-low reset.
+interface:
+  clock: {name: clk, period_ns: 10}
+  reset: {name: rst_n, active_low: true, synchronous: true}
+  ports:
+    - {name: en, direction: input, width: 1, description: count enable}
+    - {name: count, direction: output, width: 4, description: current count}
+behavior:
+  kind: sequential
+  summary: Counts up by one on each clock edge when en is 1, wrapping from 15 to 0.
+  rules:
+    - When rst_n is low at a clock edge, count becomes 0.
+    - Otherwise, when en is 1 at a clock edge, count increments by 1 modulo 16.
+    - Otherwise count holds its value.
+  reset_behavior: count is 0 after reset.
+verification:
+  directed:
+    - name: count_up
+      steps:
+        - {inputs: {en: 1}, expect: {count: 0}}
+        - {inputs: {en: 1}, expect: {count: 1}}
+        - {inputs: {en: 1}, expect: {count: 2}}
+        - {inputs: {en: 0}, expect: {count: 3}}
+        - {inputs: {en: 0}, expect: {count: 3}}
+    - name: sync_reset
+      steps:
+        - {inputs: {en: 1}, expect: {count: 0}}
+        - {inputs: {en: 1}, expect: {count: 1}}
+        - {inputs: {en: 1}, expect: {count: 2}}
+        - {inputs: {en: 1, rst_n: 0}, expect: {count: 3}}
+        - {inputs: {rst_n: 1}, expect: {count: 0}}
+optimization:
+  objectives:
+    - {metric: cells, direction: minimize}
+  max_iterations: 3

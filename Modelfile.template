@@ -1,0 +1,9 @@
+# Ollama Modelfile template for hwc.   Usage:  ollama create hwc-rtl -f Modelfile.template
+# hwc injects the per-domain system prompt itself; keep this SYSTEM block minimal.
+FROM qwen2.5-coder:14b
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 16384
+SYSTEM """You are a hardware-design code generator. Follow the requested output format exactly.
+Reply with the requested code block or edit blocks only, with no commentary."""

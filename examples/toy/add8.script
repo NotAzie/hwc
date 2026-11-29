@@ -1,0 +1,23 @@
+```python
+def golden(inputs):
+    t = inputs["a"] + inputs["b"]
+    return {"s": t & 255, "cout": t >> 8}
+```
+---8<---
+```python
+def design(inputs):
+    t = inputs["a"] + inputs["b"]
+    return {"s": t & 255, "cout": 0}
+```
+---8<---
+<<<<<<< SEARCH
+    return {"s": t & 255, "cout": 0}
+=======
+    return {"s": t & 255, "cout": (t >> 8) & 1}
+>>>>>>> REPLACE
+---8<---
+<<<<<<< SEARCH
+    return {"s": t & 255, "cout": (t >> 8) & 1}
+=======
+    return {"s": t, "cout": t >> 8}
+>>>>>>> REPLACE

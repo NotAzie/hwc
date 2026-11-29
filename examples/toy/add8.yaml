@@ -1,0 +1,16 @@
+schema_version: "1"
+name: add8
+domain: toy
+description: 8-bit adder with carry out.
+inputs: {a: 8, b: 8}
+outputs: {s: 8, cout: 1}
+rules:
+  - "s is the low 8 bits of a + b"
+  - "cout is the carry out of the addition"
+directed:
+  - {inputs: {a: 255, b: 1}, expect: {s: 0, cout: 1}}
+  - {inputs: {a: 1, b: 2}, expect: {s: 3, cout: 0}}
+optimization:
+  objectives:
+    - {metric: ast_nodes, direction: minimize}
+  max_iterations: 1
