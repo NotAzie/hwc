@@ -72,6 +72,10 @@ pip install -e ".[dev]"
 hwc doctor        # shows which EDA tools each domain can find
 ```
 
+Releases are published to PyPI as **`hwc-compiler`** (`hwc` was already taken by an unrelated package); the
+import package and CLI are still `hwc`. Once a release exists, `pip install hwc-compiler` gives you the same
+`hwc` command.
+
 EDA toolchains are separate installs; `hwc doctor` tells you what is missing:
 
 ```bash
@@ -251,6 +255,21 @@ known gaps. Read it before modifying the spec schema, plugin contract, loop inva
 Issues and pull requests are welcome. Run `pytest` before opening a PR; if you touch a domain, add a
 scripted-LLM engine test (see `tests/test_engine_toy.py`) so it runs without EDA tools. Changes to the spec
 schema, plugin contract, loop invariants or ledger format need a version bump and a migration note.
+
+### Releasing
+
+Publishing is triggered by pushing a version tag, and the tag must match `version` in `pyproject.toml`:
+
+```bash
+git tag -a v0.1.0 -m "hwc 0.1.0"
+git push origin v0.1.0
+```
+
+`.github/workflows/publish.yml` then runs the tests, builds the sdist and wheel, validates the metadata with
+`twine check --strict`, smoke-tests the wheel in a clean venv, and uploads to PyPI via
+[trusted publishing](https://docs.pypi.org/trusted-publishers/) (OIDC, no API token stored). The workflow needs
+a trusted-publisher entry on PyPI for project `hwc-compiler` pointing at this repository, workflow
+`publish.yml` and environment `pypi`; create the `pypi` environment in the repository settings.
 
 ## License
 

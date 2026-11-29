@@ -3,12 +3,26 @@ requires = ["hatchling>=1.18"]
 build-backend = "hatchling.build"
 
 [project]
-name = "hwc"
+name = "hwc-compiler"
 version = "0.1.0"
 description = "AI-powered compiler for physical hardware: intent spec -> LLM-authored source -> closed-loop verification -> manufacturable artifacts"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
+keywords = ["eda", "hardware", "verilog", "pcb", "llm", "code-generation"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+  "Typing :: Typed",
+]
 dependencies = [
   "pydantic>=2.5,<3",
   "pyyaml>=6.0",
@@ -18,6 +32,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "types-PyYAML"]
+
+[project.urls]
+Homepage = "https://github.com/NotAzie/hwc"
+Repository = "https://github.com/NotAzie/hwc"
+Issues = "https://github.com/NotAzie/hwc/issues"
 
 [project.scripts]
 hwc = "hwc.cli:app"
